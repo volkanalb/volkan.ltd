@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Volkan Albayrak — Software Developer</title>
+  <title>Volkan Albayrak — Murex Expert</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <!-- Google tag (gtag.js) -->
@@ -635,6 +635,89 @@
     [data-lang] { display: none; }
     body.lang-en [data-lang="en"],
     body.lang-tr [data-lang="tr"] { display: revert; }
+
+    /* Refined layout */
+    :root { --text-dim: #aaa89f; }
+    section[id] { scroll-margin-top: 6rem; }
+    nav { padding-inline: max(1.5rem, calc((100vw - 1280px) / 2)); }
+    .menu-toggle { display: none; }
+    #hero { gap: clamp(2rem, 5vw, 6rem); padding-inline: max(2rem, calc((100vw - 1280px) / 2)); padding-bottom: 7rem; }
+    .hero-content { flex: 1; max-width: 730px; min-width: 0; }
+    .hero-name { font-size: clamp(3rem, 5.3vw, 5rem); }
+    .hero-title { color: var(--gold-light); font-weight: 500; margin-bottom: 1.4rem; }
+    .hero-desc { margin-bottom: 2rem; font-size: 1rem; }
+    .fix-banner { border-left: 3px solid var(--gold); border-color: var(--border); margin-bottom: 1.5rem; padding: 1rem; gap: .65rem; }
+    .fix-sub { width: 100%; padding-left: 1.3rem; font-size: .8rem; }
+    .hero-tags { margin-bottom: 2rem; gap: .5rem; }
+    .tag { padding: .35rem .7rem; letter-spacing: .04em; }
+    .profile-panel { position: relative; z-index: 2; flex: 0 0 340px; padding: 2rem; border: 1px solid rgba(201,168,76,.35); background: linear-gradient(145deg, #172a43, #0c1a2d); box-shadow: 0 28px 80px #0003; border-radius: 4px; }
+    .profile-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+    .profile-monogram { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--gold); color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+    .profile-caption { font-size: .62rem; letter-spacing: .15em; color: var(--text-dim); }
+    .profile-kicker { font-size: .72rem; text-transform: uppercase; letter-spacing: .15em; color: var(--gold); margin-bottom: .6rem; }
+    .profile-panel h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 2.1rem; line-height: 1.3; color: var(--cream); }
+    .profile-panel h2 span { display: block; font-family: 'DM Sans', sans-serif; font-size: 1rem; margin-top: .7rem; color: var(--text-dim); }
+    .profile-divider { height: 1px; background: var(--border); margin: 2rem 0; }
+    .profile-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .profile-facts strong { display: block; font-size: 1.7rem; font-weight: 400; color: var(--gold-light); }
+    .profile-facts span { font-size: .72rem; }
+    .profile-flow { display: flex; align-items: center; justify-content: space-between; gap: .4rem; border-block: 1px solid var(--border); padding-block: 1rem; margin-top: 2rem; font-size: .7rem; }
+    .profile-flow i { font-style: normal; color: var(--gold); }
+    .profile-note { margin-top: 1rem; font-size: .8rem; color: var(--text-dim); }
+    #expertise, #projects, #contact { padding-inline: max(2rem, calc((100vw - 1280px) / 2)); }
+    .expertise-grid, .projects-grid { max-width: none; }
+    .expertise-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+    .expertise-card { padding: 2.2rem 1.6rem 1.7rem; border-radius: 4px; }
+    .expertise-card.featured { background: linear-gradient(145deg, #c9a84c12, #11224060); }
+    .expertise-card-desc, .project-desc { font-size: .94rem; }
+    .version-track { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.5rem 0; }
+    .version-track span { padding: .25rem .5rem; border-bottom: 2px solid #c9a84c50; color: var(--gold-light); font-size: .76rem; }
+    .version-track span:last-child { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .projects-grid { grid-template-columns: minmax(0, 1fr); }
+    .project-card { max-width: 900px; border-radius: 4px; }
+    .contact-grid { max-width: none; }
+    .contact-card { border-radius: 4px; }
+    .exp-strip { padding-inline: max(2rem, calc((100vw - 1280px) / 2)); justify-content: space-between; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 5px; }
+    .lang-btn { min-height: 40px; min-width: 44px; }
+    [data-lang] { display: none !important; }
+    body.lang-en [data-lang="en"], body.lang-tr [data-lang="tr"] { display: block !important; }
+    body.lang-en .fix-banner[data-lang="en"], body.lang-tr .fix-banner[data-lang="tr"],
+    body.lang-en .project-card[data-lang="en"], body.lang-tr .project-card[data-lang="tr"],
+    body.lang-en .scroll-hint[data-lang="en"], body.lang-tr .scroll-hint[data-lang="tr"] { display: flex !important; }
+    body.lang-en a[data-lang="en"], body.lang-tr a[data-lang="tr"] { display: inline-block !important; }
+    @media (max-width: 1100px) {
+      .profile-panel { flex-basis: 300px; padding: 1.5rem; }
+      .expertise-grid { grid-template-columns: 1fr 1fr; }
+      .expertise-card.featured { grid-column: 1 / -1; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: .8rem 1.5rem; gap: 1rem; }
+      .nav-logo { margin-right: auto; }
+      .menu-toggle { display: block; order: 3; background: transparent; color: var(--gold); border: 1px solid var(--border); font-size: 1.2rem; width: 42px; height: 40px; cursor: pointer; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #0a1628; padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); flex-direction: column; gap: 1rem; }
+      nav.menu-open .nav-links { display: flex; }
+      #hero { flex-direction: column; align-items: stretch; padding: 8rem 1.5rem 3rem; gap: 2.5rem; }
+      .hero-name { font-size: clamp(2.7rem, 10vw, 4rem); }
+      .hero-content { flex: auto; }
+      .profile-panel { flex: auto; width: 100%; max-width: 500px; }
+      .profile-top { margin-bottom: 1.5rem; }
+      .scroll-hint { display: none !important; }
+      body.lang-en .scroll-hint[data-lang="en"], body.lang-tr .scroll-hint[data-lang="tr"] { display: none !important; }
+      #expertise, #projects, #contact { padding: 4rem 1.5rem; }
+      .expertise-grid { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
+      .expertise-card.featured { grid-column: auto; }
+      .project-card { padding: 1.5rem; }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .contact-card-value, .project-title { overflow-wrap: anywhere; }
+      .exp-strip { padding: 2rem 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+      .exp-label { font-size: .65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .hero-eyebrow, .hero-name, .hero-title, .hero-desc, .fix-banner, .hero-tags, .hero-cta, .exp-strip, .scroll-hint { opacity: 1; }
+    }
   </style>
 </head>
 <body class="lang-en">
@@ -642,7 +725,8 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo">VA</div>
-  <ul class="nav-links">
+  <button class="menu-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#hero" data-lang="en">About</a><a href="#hero" data-lang="tr">Hakkımda</a></li>
     <li><a href="#expertise" data-lang="en">Expertise</a><a href="#expertise" data-lang="tr">Uzmanlık</a></li>
     <li><a href="#projects" data-lang="en">Projects</a><a href="#projects" data-lang="tr">Projeler</a></li>
@@ -681,20 +765,20 @@
 
     <div class="fix-banner" data-lang="en">
       <span class="fix-pulse"></span>
-      <span class="fix-label">FIX Protocol Specialist</span>
-      <span class="fix-sub">QuickFIX/J · Bloomberg · 360T · Reuters · TradeTools · SmartTrade · Spring Boot Gateway</span>
+      <span class="fix-label">Murex Integration &amp; Architecture</span>
+      <span class="fix-sub">Workflow · Datamart · MxML · EOD / EOM · SQL Tuning</span>
     </div>
     <div class="fix-banner" data-lang="tr">
       <span class="fix-pulse"></span>
-      <span class="fix-label">FIX Protocol Uzmanı</span>
-      <span class="fix-sub">QuickFIX/J · Bloomberg · 360T · Reuters · TradeTools · SmartTrade · Spring Boot Gateway</span>
+      <span class="fix-label">Murex Entegrasyonu &amp; Mimarisi</span>
+      <span class="fix-sub">Workflow · Datamart · MxML · EOD / EOM · SQL Tuning</span>
     </div>
 
     <div class="hero-tags">
-      <span class="tag tag-highlight">FIX Protocol</span>
-      <span class="tag tag-highlight">QuickFIX/J</span>
-      <span class="tag">Java &amp; Spring Boot</span>
-      <span class="tag">Murex</span>
+      <span class="tag tag-highlight">Murex</span>
+      <span class="tag" lang="en">Java &amp; Spring Boot</span>
+      <span class="tag">FIX Protocol</span>
+      <span class="tag">QuickFIX/J</span>
       <span class="tag">React</span>
       <span class="tag">SQL Tuning</span>
       <span class="tag">PLSQL</span>
@@ -706,6 +790,16 @@
       <a href="https://www.linkedin.com/in/volkanalb" target="_blank" class="btn-outline">LinkedIn</a>
     </div>
   </div>
+
+  <aside class="profile-panel" aria-label="Professional profile">
+    <div class="profile-top"><span class="profile-monogram">VA</span><span class="profile-caption">TREASURY &amp; TECHNOLOGY</span></div>
+    <p class="profile-kicker" data-lang="en">Current role</p><p class="profile-kicker" data-lang="tr">Güncel görev</p>
+    <h2>Murex Expert<span>Odeabank</span></h2>
+    <div class="profile-divider"></div>
+    <div class="profile-facts"><div><strong>2012</strong><span data-lang="en">In the industry since</span><span data-lang="tr">Yılından beri sektörde</span></div><div><strong>10+</strong><span data-lang="en">Years with Murex</span><span data-lang="tr">Yıl Murex deneyimi</span></div></div>
+    <div class="profile-flow"><span>Murex</span><i>↔</i><span>Integration</span><i>↔</i><span>Treasury</span></div>
+    <p class="profile-note" data-lang="en">Connecting treasury expertise with reliable software.</p><p class="profile-note" data-lang="tr">Hazine uzmanlığını güvenilir yazılımlarla buluşturuyorum.</p>
+  </aside>
 
   <div class="scroll-hint" data-lang="en">Scroll</div>
   <div class="scroll-hint" data-lang="tr">Kaydır</div>
@@ -745,6 +839,40 @@
 
   <div class="expertise-grid">
 
+    <!-- Murex — FEATURED -->
+    <div class="expertise-card featured" data-lang="en">
+      <div class="expertise-card-title">Murex Integration &amp; Architecture</div>
+      <div class="expertise-card-desc">
+        10+ years working with Murex across workflow design, Datamart reporting, environment
+        management and multiple major version upgrades (v26–v68). Specialist in
+        EOD/EOM automation, performance tuning and production support.
+      </div>
+      <div class="version-track" aria-label="Murex versions"><span>v26</span><span>v31</span><span>v34</span><span>v40</span><span>v41</span><span>v68</span></div>
+      <div class="expertise-tags">
+        <span class="expertise-tag">Murex Workflow</span>
+        <span class="expertise-tag">Datamart</span>
+        <span class="expertise-tag">MxML</span>
+        <span class="expertise-tag">EOD Automation</span>
+        <span class="expertise-tag">SQL Tuning</span>
+      </div>
+    </div>
+    <div class="expertise-card featured" data-lang="tr">
+      <div class="expertise-card-title">Murex Entegrasyonu &amp; Mimarisi</div>
+      <div class="expertise-card-desc">
+        Workflow tasarımı, Datamart raporlama, ortam yönetimi ve birden fazla büyük versiyon yükseltmesi
+        (v26–v68) dahil olmak üzere Murex ile 10+ yıl deneyim. EOD/EOM otomasyonu, performans
+        iyileştirme ve production destek konularında uzman.
+      </div>
+      <div class="version-track" aria-label="Murex versions"><span>v26</span><span>v31</span><span>v34</span><span>v40</span><span>v41</span><span>v68</span></div>
+      <div class="expertise-tags">
+        <span class="expertise-tag">Murex Workflow</span>
+        <span class="expertise-tag">Datamart</span>
+        <span class="expertise-tag">MxML</span>
+        <span class="expertise-tag">EOD Otomasyonu</span>
+        <span class="expertise-tag">SQL Tuning</span>
+      </div>
+    </div>
+
     <!-- FIX Protocol -->
     <div class="expertise-card" data-lang="en">
       <div class="expertise-card-title">FIX Protocol &amp; Trading Connectivity</div>
@@ -757,7 +885,7 @@
       <div class="expertise-tags">
         <span class="expertise-tag">FIX 4.2 / 4.4 / 5.0</span>
         <span class="expertise-tag">QuickFIX/J</span>
-        <span class="expertise-tag">Spring Boot</span>
+        <span class="expertise-tag" lang="en">Spring Boot</span>
         <span class="expertise-tag">Bloomberg</span>
         <span class="expertise-tag">360T</span>
         <span class="expertise-tag">Reuters</span>
@@ -774,42 +902,10 @@
       <div class="expertise-tags">
         <span class="expertise-tag">FIX 4.2 / 4.4 / 5.0</span>
         <span class="expertise-tag">QuickFIX/J</span>
-        <span class="expertise-tag">Spring Boot</span>
+        <span class="expertise-tag" lang="en">Spring Boot</span>
         <span class="expertise-tag">Bloomberg</span>
         <span class="expertise-tag">360T</span>
         <span class="expertise-tag">Reuters</span>
-      </div>
-    </div>
-
-    <!-- Murex — FEATURED -->
-    <div class="expertise-card featured" data-lang="en">
-      <div class="expertise-card-title">Murex Integration &amp; Architecture</div>
-      <div class="expertise-card-desc">
-        10+ years working with Murex across workflow design, Datamart reporting, environment
-        management and multiple major version upgrades (v26→v31→v34→v40→v41→v68). Specialist in
-        EOD/EOM automation, performance tuning and production support.
-      </div>
-      <div class="expertise-tags">
-        <span class="expertise-tag">Murex Workflow</span>
-        <span class="expertise-tag">Datamart</span>
-        <span class="expertise-tag">MxML</span>
-        <span class="expertise-tag">EOD Automation</span>
-        <span class="expertise-tag">SQL Tuning</span>
-      </div>
-    </div>
-    <div class="expertise-card featured" data-lang="tr">
-      <div class="expertise-card-title">Murex Entegrasyonu &amp; Mimarisi</div>
-      <div class="expertise-card-desc">
-        Workflow tasarımı, Datamart raporlama, ortam yönetimi ve birden fazla büyük versiyon yükseltmesi
-        (v26→v31→v34→v40→v41→v68) dahil olmak üzere Murex ile 10+ yıl deneyim. EOD/EOM otomasyonu, performans
-        iyileştirme ve production destek konularında uzman.
-      </div>
-      <div class="expertise-tags">
-        <span class="expertise-tag">Murex Workflow</span>
-        <span class="expertise-tag">Datamart</span>
-        <span class="expertise-tag">MxML</span>
-        <span class="expertise-tag">EOD Otomasyonu</span>
-        <span class="expertise-tag">SQL Tuning</span>
       </div>
     </div>
 
@@ -823,7 +919,7 @@
       </div>
       <div class="expertise-tags">
         <span class="expertise-tag">Java</span>
-        <span class="expertise-tag">Spring Boot</span>
+        <span class="expertise-tag" lang="en">Spring Boot</span>
         <span class="expertise-tag">PLSQL</span>
         <span class="expertise-tag">Oracle</span>
         <span class="expertise-tag">React</span>
@@ -838,7 +934,7 @@
       </div>
       <div class="expertise-tags">
         <span class="expertise-tag">Java</span>
-        <span class="expertise-tag">Spring Boot</span>
+        <span class="expertise-tag" lang="en">Spring Boot</span>
         <span class="expertise-tag">PLSQL</span>
         <span class="expertise-tag">Oracle</span>
         <span class="expertise-tag">React</span>
@@ -870,7 +966,7 @@
       </div>
       <div class="project-tech">
         <span class="project-tech-tag">Java</span>
-        <span class="project-tech-tag">Spring Boot</span>
+        <span class="project-tech-tag" lang="en">Spring Boot</span>
         <span class="project-tech-tag">QuickFIX/J</span>
         <span class="project-tech-tag">FIX Protocol</span>
         <span class="project-tech-tag">Murex</span>
@@ -892,7 +988,7 @@
       </div>
       <div class="project-tech">
         <span class="project-tech-tag">Java</span>
-        <span class="project-tech-tag">Spring Boot</span>
+        <span class="project-tech-tag" lang="en">Spring Boot</span>
         <span class="project-tech-tag">QuickFIX/J</span>
         <span class="project-tech-tag">FIX Protocol</span>
         <span class="project-tech-tag">Murex</span>
@@ -949,10 +1045,23 @@
 <script>
   function setLang(lang) {
     document.body.className = 'lang-' + lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === lang.toUpperCase())));
     document.querySelectorAll('.lang-btn').forEach(b => {
       b.classList.toggle('active', b.textContent === lang.toUpperCase());
     });
   }
+  function toggleMenu() {
+    const open = document.querySelector('nav').classList.toggle('menu-open');
+    document.querySelector('.menu-toggle').setAttribute('aria-expanded', String(open));
+  }
+  function closeMenu() {
+    document.querySelector('nav').classList.remove('menu-open');
+    document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  setLang('en');
 </script>
 </body>
 </html>
