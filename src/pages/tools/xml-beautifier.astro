@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="XML Beautifier — Volkan Albayrak" description="Format, validate and minify XML locally in your browser with this free XML Beautifier.">
+<main class="tool-main">
+  <div class="tool-intro">
+    <p class="section-label" data-lang="en">Developer Tools / XML</p><p class="section-label" data-lang="tr">Geliştirici Araçları / XML</p>
+    <h1 class="section-title">XML Beautifier</h1>
+    <p data-lang="en">Format, validate or minify XML. Processing takes place in your browser; XML is never uploaded or saved. DTDs are not supported. Mixed content and xml:space="preserve" are kept intact.</p>
+    <p data-lang="tr">XML biçimlendir, doğrula veya sıkıştır. İşlemler tarayıcında yapılır; XML içeriği yüklenmez ve kaydedilmez. DTD desteklenmez. Karma içerik ve xml:space="preserve" alanları korunur.</p>
+  </div>
+  <div class="tool-toolbar">
+    <button class="consent-button" type="button" id="format-xml"><span data-lang="tr">Biçimlendir</span><span data-lang="en">Beautify</span></button>
+    <button class="consent-button" type="button" id="minify-xml"><span data-lang="tr">Sıkıştır</span><span data-lang="en">Minify</span></button>
+    <button class="consent-button" type="button" id="validate-xml"><span data-lang="tr">Doğrula</span><span data-lang="en">Validate</span></button>
+    <label for="xml-indent"><span data-lang="tr">Girinti</span><span data-lang="en">Indent</span></label>
+    <select id="xml-indent"><option value="2">2</option><option value="4">4</option></select>
+    <button class="consent-button" type="button" id="sample-xml"><span data-lang="tr">Örnek</span><span data-lang="en">Example</span></button>
+    <button class="consent-button" type="button" id="clear-xml"><span data-lang="tr">Temizle</span><span data-lang="en">Clear</span></button>
+  </div>
+  <div class="editor-grid">
+    <div><label for="xml-input"><span data-lang="tr">XML girdisi</span><span data-lang="en">XML input</span></label><textarea id="xml-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="&lt;root&gt;&lt;item&gt;Hello&lt;/item&gt;&lt;/root&gt;"></textarea></div>
+    <div><label for="xml-output"><span data-lang="tr">Sonuç</span><span data-lang="en">Output</span></label><textarea id="xml-output" readonly spellcheck="false"></textarea></div>
+  </div>
+  <p id="xml-status" class="tool-status" role="status" aria-live="polite"></p>
+  <div class="tool-toolbar">
+    <button class="consent-button" type="button" id="copy-xml"><span data-lang="tr">Sonucu kopyala</span><span data-lang="en">Copy output</span></button>
+    <button class="consent-button" type="button" id="download-xml"><span data-lang="tr">XML indir</span><span data-lang="en">Download XML</span></button>
+    <a class="privacy-link" href="/#tools"><span data-lang="tr">← Tüm araçlar</span><span data-lang="en">← All tools</span></a>
+  </div>
+</main>
+<script slot="scripts" is:inline src="/scripts/xml-beautifier.js"></script>
+</BaseLayout>

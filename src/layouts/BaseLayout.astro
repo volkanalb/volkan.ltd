@@ -1,0 +1,37 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PrivacyPanel from '../components/PrivacyPanel.astro';
+import '../styles/global.css';
+interface Props { title?: string; description?: string; }
+const { title = 'Volkan Albayrak — Murex Expert', description = 'Murex Expert with experience in treasury software engineering since 2012. Murex integration, Java and FIX connectivity.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script is:inline>
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('portfolio-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
+      ? savedTheme : (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="lang-en">
+  <Header />
+  <slot />
+  <Footer />
+  <PrivacyPanel />
+  <script is:inline src="/scripts/site.js"></script>
+  <script is:inline src="/scripts/tools-menu.js"></script>
+  <slot name="scripts" />
+</body>
+</html>

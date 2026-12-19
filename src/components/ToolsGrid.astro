@@ -1,0 +1,14 @@
+---
+import { tools } from '../data/tools.js';
+---
+<div class="tools-grid">
+  {tools.map(tool => (
+    <a class="tool-link" href={tool.href}>
+      <h3>{tool.title} <span aria-hidden="true">↗</span></h3>
+      <p data-lang="en">{tool.description.en}</p>
+      <p data-lang="tr">{tool.description.tr}</p>
+      <span class="tool-open" data-lang="en">Open tool →</span>
+      <span class="tool-open" data-lang="tr">Aracı aç →</span>
+    </a>
+  ))}
+</div>
