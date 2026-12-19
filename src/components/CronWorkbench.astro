@@ -1,0 +1,57 @@
+---
+import { fieldDefinitions } from '../lib/cron.js';
+interface Props { mode: 'generator' | 'interpreter'; }
+const { mode } = Astro.props;
+const generator = mode === 'generator';
+const title = generator ? 'Cron Generator' : 'Cron Interpreter';
+const presets = [
+  ['minute', 'Her 5 dakika', 'Every 5 minutes'], ['hourly', 'Her saat', 'Every hour'],
+  ['daily', 'Her gün 09:00', 'Daily at 09:00'], ['weekdays', 'Hafta içi 09:00', 'Weekdays at 09:00'],
+  ['weekly', 'Pazartesi 09:00', 'Mondays at 09:00'], ['monthly', 'Her ayın 1’i', 'First of each month'],
+];
+---
+<main class="tool-main" id="cron-tool" data-mode={mode}>
+  <div class="tool-intro">
+    <p class="section-label" data-lang="tr">Geliştirici Araçları / Cron</p><p class="section-label" data-lang="en">Developer Tools / Cron</p>
+    <h1 class="section-title"><span data-lang="en">{title}</span><span data-lang="tr">{generator ? 'Cron Oluşturucu' : 'Cron Yorumlayıcı'}</span></h1>
+    <p data-lang="tr">{generator ? 'Alanları düzenleyerek veya hazır örneklerden cron ifadesi oluşturun.' : 'Cron ifadesinin anlamını ve sonraki çalışma zamanlarını inceleyin.'} Unix (5 alan) ve Spring (6 alan) desteklenir. Hesaplama tarayıcınızda yapılır; girdileriniz kaydedilmez veya sunucuya gönderilmez.</p>
+    <p data-lang="en">{generator ? 'Build a cron expression with editable fields or presets.' : 'Understand a cron expression and preview its next run times.'} Supports Unix (5 fields) and Spring (6 fields). Calculation happens in your browser; inputs are not saved or uploaded.</p>
+  </div>
+  <form id="cron-form">
+    <div class="cron-settings">
+      <label for="cron-dialect"><span data-lang="tr">Cron biçimi</span><span data-lang="en">Cron format</span><select id="cron-dialect"><option value="unix">Unix · 5</option><option value="spring">Spring · 6</option></select></label>
+      <label for="cron-timezone"><span data-lang="tr">Saat dilimi (IANA)</span><span data-lang="en">Time zone (IANA)</span><input id="cron-timezone" value="Europe/Istanbul" list="cron-zones" maxlength="100" required /></label>
+      <datalist id="cron-zones"><option value="Europe/Istanbul"/><option value="UTC"/><option value="Europe/London"/><option value="Europe/Berlin"/><option value="America/New_York"/><option value="Asia/Tokyo"/></datalist>
+    </div>
+    <div class="tool-toolbar cron-presets">
+      {presets.map(([key, tr, en]) => <button class="consent-button" type="button" data-preset={key}><span data-lang="tr">{tr}</span><span data-lang="en">{en}</span></button>)}
+    </div>
+    {generator && <div class="cron-fields">
+      {fieldDefinitions.map(field => <label for={'cron-' + field.key} data-cron-field={field.key} hidden={field.key === 'second'}>
+        <span data-lang="tr">{field.tr}</span><span data-lang="en">{field.en}</span>
+        <input id={'cron-' + field.key} name={field.key} value={field.value} maxlength="64" spellcheck="false" autocomplete="off" required={field.key !== 'second'} />
+        <small>{field.range}</small>
+      </label>)}
+    </div>}
+    <label class="cron-expression-label" for="cron-expression"><span data-lang="tr">Cron ifadesi</span><span data-lang="en">Cron expression</span></label>
+    <div class="cron-expression-row"><input id="cron-expression" value="*/5 * * * *" readonly={generator} maxlength="512" spellcheck="false" autocomplete="off" required /><button class="consent-button" id="cron-copy" type="button"><span data-lang="tr">Kopyala</span><span data-lang="en">Copy</span></button></div>
+    <div class="tool-toolbar"><button class="consent-button" type="submit"><span data-lang="tr">{generator ? 'Oluştur ve önizle' : 'Yorumla'}</span><span data-lang="en">{generator ? 'Generate & preview' : 'Interpret'}</span></button></div>
+  </form>
+  <p id="cron-status" class="tool-status" role="status" aria-live="polite"></p>
+  <section id="cron-result" class="cron-result" hidden aria-label="Cron preview">
+    <h2 data-lang="tr">Ne zaman çalışır?</h2><h2 data-lang="en">When does it run?</h2>
+    <p id="cron-description-tr" data-lang="tr"></p><p id="cron-description-en" data-lang="en"></p>
+    <div class="cron-token-grid" id="cron-tokens"></div>
+    <h3 data-lang="tr">Sonraki 5 çalışma</h3><h3 data-lang="en">Next 5 runs</h3>
+    <p class="cron-time-note" id="cron-preview-time"></p>
+    <ol id="cron-runs"></ol>
+  </section>
+  <details class="cron-help"><summary><span data-lang="tr">Sözdizimi ve önemli farklar</span><span data-lang="en">Syntax and important differences</span></summary>
+    <div data-lang="tr"><p>Unix: dakika · saat · ayın günü · ay · haftanın günü. Spring: başına saniye alanı eklenir. Her iki biçimde de 0 ve 7 Pazar, 1 Pazartesi’dir.</p><p>Desteklenenler: <code>*</code> (her değer), <code>*/5</code> (adım), <code>1,3,5</code> (liste), <code>9-17</code> (aralık), JAN–DEC, MON–SUN ve @daily / @hourly gibi takma adlar. Spring’in gün alanlarında <code>?</code>, <code>*</code> ile eşdeğer kabul edilir. Bu sürüm L, W, # ve yıl alanını desteklemez.</p><p>Ayın günü ve haftanın günü birlikte kısıtlıysa Unix VEYA, Spring VE mantığı kullanır. Önizleme seçtiğiniz saat dilimine göredir; gerçek görevin saat dilimi de buna uymalıdır. Yaz/kış saati geçişlerindeki davranış çalıştırıcıya göre farklılık gösterebilir. Bu araç görev çalıştırmaz veya zamanlamaz.</p></div>
+    <div data-lang="en"><p>Unix: minute · hour · day of month · month · day of week. Spring adds a seconds field at the beginning. In both formats, 0 and 7 mean Sunday; 1 means Monday.</p><p>Supported: <code>*</code> (every value), <code>*/5</code> (step), <code>1,3,5</code> (list), <code>9-17</code> (range), JAN–DEC, MON–SUN and macros such as @daily / @hourly. In Spring day fields, <code>?</code> is treated as <code>*</code>. This version does not support L, W, # or a year field.</p><p>When both day fields are restricted, Unix uses OR and Spring uses AND. Preview times use the selected zone; configure the actual scheduler accordingly. Daylight-saving transition behavior can differ between schedulers. This tool does not run or schedule jobs.</p></div>
+  </details>
+  <div class="tool-toolbar"><a class="privacy-link" href={generator ? '/tools/cron-interpreter.html' : '/tools/cron-generator.html'}><span data-lang="tr">{generator ? 'Cron Yorumlayıcı →' : 'Cron Oluşturucu →'}</span><span data-lang="en">{generator ? 'Cron Interpreter →' : 'Cron Generator →'}</span></a><a class="privacy-link" href="/#tools"><span data-lang="tr">← Tüm araçlar</span><span data-lang="en">← All tools</span></a></div>
+</main>
+<script>
+  import '../scripts/cron-workbench.js';
+</script>

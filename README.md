@@ -44,3 +44,17 @@ Workflow yalnızca `master` dalına merge/push yapıldığında derleyip yayınl
 ## Lisans
 
 Proje [MIT lisansı](LICENSE) ile açık kaynak olarak sunulmaktadır. Üçüncü taraf bağımlılıklar kendi lisanslarına tabidir.
+
+## Cron araçları
+
+`/tools/cron-generator.html` ve `/tools/cron-interpreter.html`, Unix (5 alan)
+ve Spring (6 alan, saniye dahil) biçimlerini destekler. Hesaplama Croner ve
+cRonstrue ile tarayıcıda yapılır; görev zamanlanmaz veya çalıştırılmaz.
+
+Ortak sözdizimi: yıldız, liste, aralık, adım, ay/gün adları ve yaygın makrolar.
+Spring gün alanlarında `?` desteklenir; `L`, `W`, `#` ve yıl alanı desteklenmez.
+Unix gün kısıtları VEYA, Spring gün kısıtları VE mantığıyla hesaplanır.
+Saat dilimi IANA adıyla seçilir; yaz/kış saati davranışı hedef çalıştırıcıda
+ayrıca doğrulanmalıdır.
+
+Testler: `npm test`. Master yayın akışı testleri derlemeden önce çalıştırır.

@@ -804,3 +804,29 @@
 .footer-source a { color: var(--gold); font-size: .82rem; text-decoration: none; }
 .footer-source a:hover { text-decoration: underline; }
 .footer-source p { margin-top: .4rem; max-width: 760px; font-size: .78rem; color: var(--text-dim); }
+
+/* Cron tools */
+.cron-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 720px; margin-bottom: 1.5rem; }
+.cron-settings label, .cron-fields label { display: flex; flex-direction: column; gap: .5rem; color: var(--cream); font-size: .9rem; }
+.cron-settings input, .cron-settings select, .cron-fields input, .cron-expression-row input { width: 100%; min-height: 46px; border: 1px solid var(--border); border-radius: 4px; background: var(--navy-mid); color: var(--cream); font: inherit; padding: .7rem; }
+.cron-fields input, .cron-expression-row input { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.cron-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-block: 1.5rem; }
+.cron-fields small { color: var(--text-dim); font-size: .72rem; }
+.cron-expression-label { display: block; color: var(--cream); margin-bottom: .6rem; }
+.cron-expression-row { display: flex; gap: .7rem; margin-bottom: 1rem; }
+.cron-expression-row input { min-width: 0; font-size: 1.1rem; }
+.cron-result { border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 4px; padding: 1.5rem; margin-bottom: 1.5rem; background: rgba(201,168,76,.04); }
+.cron-result h2 { color: var(--cream); font: 1.5rem 'Playfair Display', serif; margin-bottom: .8rem; }
+.cron-result h3 { color: var(--cream); font-size: 1rem; margin: 1.5rem 0 .5rem; }
+.cron-token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .7rem; margin-top: 1.5rem; }
+.cron-token-grid div { border: 1px solid var(--border); padding: .7rem; min-width: 0; }
+.cron-token-grid code { display: block; font-size: 1.2rem; color: var(--gold); overflow-wrap: anywhere; }
+.cron-token-grid span { display: block; margin-top: .3rem; color: var(--text-dim); font-size: .75rem; }
+.cron-time-note { font-size: .8rem; color: var(--text-dim); }
+#cron-runs { padding-left: 1.4rem; margin-top: .7rem; }
+#cron-runs li { padding: .35rem 0; font-size: .92rem; }
+.cron-help { margin-bottom: 2rem; padding: 1rem; border: 1px solid var(--border); border-radius: 4px; }
+.cron-help summary { cursor: pointer; color: var(--gold); }
+.cron-help p { font-size: .88rem; margin-top: 1rem; }
+.cron-settings :focus-visible, .cron-fields input:focus-visible, .cron-expression-row input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media(max-width: 600px) { .cron-settings { grid-template-columns: minmax(0, 1fr); } .cron-result { padding: 1rem; } .cron-presets .consent-button { flex: 1 1 130px; } }
