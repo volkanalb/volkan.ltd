@@ -40,3 +40,7 @@ Repository → Settings → Pages → Build and deployment → Source: **GitHub 
 Workflow yalnızca `master` dalına merge/push yapıldığında derleyip yayınlar; `dev` push ve PR olaylarında çalışmaz. Yayın dalınız farklıysa
 `.github/workflows/deploy.yml` içindeki `branches` değerini değiştirin.
 Özel alan adı `public/CNAME` içinde `volkan.ltd` olarak korunur.
+
+## Lisans
+
+Proje [MIT lisansı](LICENSE) ile açık kaynak olarak sunulmaktadır. Üçüncü taraf bağımlılıklar kendi lisanslarına tabidir.
