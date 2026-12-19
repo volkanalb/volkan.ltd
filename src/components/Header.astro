@@ -9,15 +9,15 @@ import { tools } from '../data/tools.js';
     <li><a href="/#expertise" data-lang="en">Expertise</a><a href="/#expertise" data-lang="tr">Uzmanlık</a></li>
     <li><a href="/#projects" data-lang="en">Projects</a><a href="/#projects" data-lang="tr">Projeler</a></li>
     <li>
-      <details class="tools-dropdown">
-        <summary><span data-lang="en">Tools</span><span data-lang="tr">Araçlar</span></summary>
-        <div class="tools-dropdown-panel">
+      <div class="tools-dropdown" data-open="false">
+        <button class="tools-trigger" type="button" aria-expanded="false" aria-controls="tools-panel"><span data-lang="en">Tools</span><span data-lang="tr">Araçlar</span></button>
+        <div class="tools-dropdown-panel" id="tools-panel" hidden>
           <ul class="tools-dropdown-list" aria-label="Tools">
             {tools.map(tool => <li><a href={tool.href} lang="en">{tool.title}</a></li>)}
           </ul>
           <div class="tools-dropdown-all"><a href="/tools/favorites.html" data-lang="tr">★ Favori araçlarım</a><a href="/tools/favorites.html" data-lang="en">★ My favorite tools</a><a href="/#tools" data-lang="en">All tools →</a><a href="/#tools" data-lang="tr">Tüm araçlar →</a></div>
         </div>
-      </details>
+      </div>
     </li>
     <li><a href="/#contact" data-lang="en">Contact</a><a href="/#contact" data-lang="tr">İletişim</a></li>
   </ul>
