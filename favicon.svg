@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>VA — Volkan Albayrak</title>
+  <circle cx="32" cy="32" r="30" fill="#0a1628" stroke="#c9a84c" stroke-width="3"/>
+  <g fill="none" stroke="#e0c070" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22 21 43 30 22"/>
+    <path d="M33 43 42 22 51 43 M36 36h12"/>
+  </g>
+</svg>
