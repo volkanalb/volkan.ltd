@@ -1,3 +1,4 @@
+import { utilityTools } from './utility-tools.js';
 export const tools = [
   {
     slug: 'xml-beautifier',
@@ -35,4 +36,5 @@ export const tools = [
       tr: 'Unix ve Spring cron ifadelerini anlaşılır açıklamalarla yorumlayın, sonraki 5 çalışmayı görün.',
     },
   },
+  ...utilityTools,
 ];

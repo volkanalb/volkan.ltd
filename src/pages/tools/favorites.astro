@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolsGrid from '../../components/ToolsGrid.astro';
+---
+<BaseLayout title="Favorite Tools — Volkan Albayrak">
+  <main class="tool-main">
+    <h1 class="section-title"><span data-lang="tr">Favori Araçlarım</span><span data-lang="en">My Favorite Tools</span></h1>
+    <p data-lang="tr">Araç kartlarındaki veya araç sayfalarındaki yıldızla listenizi oluşturun. Favoriler yalnızca bu tarayıcıda saklanır; hesap gerekmez. Tarayıcı verileri temizlenirse liste silinir.</p>
+    <p data-lang="en">Use the star on tool cards or tool pages to build your list. Favorites are stored only in this browser; no account is needed. Clearing browser data removes the list.</p>
+    <p data-favorites-empty class="favorites-empty"><span data-lang="tr">Henüz favoriniz yok. <a href="/#tools">Araçları keşfedin →</a></span><span data-lang="en">No favorites yet. <a href="/#tools">Explore tools →</a></span></p>
+    <noscript>Favorileri göstermek için JavaScript’i etkinleştirin. / Enable JavaScript to display favorites.</noscript>
+    <ToolsGrid favoritesOnly />
+  </main>
+</BaseLayout>
