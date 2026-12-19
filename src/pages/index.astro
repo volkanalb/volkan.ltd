@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolsGrid from '../components/ToolsGrid.astro';
+---
+<BaseLayout>
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-lang="en">Treasury Software Engineering</p>
+    <p class="hero-eyebrow" data-lang="tr">Hazine Yazılım Mühendisliği</p>
+
+    <h1 class="hero-name">Volkan <span>Albayrak</span></h1>
+
+    <p class="hero-title" data-lang="en">Murex Expert</p>
+    <p class="hero-title" data-lang="tr">Murex Uzmanı</p>
+
+    <p class="hero-desc" data-lang="en">
+      Building mission-critical financial software for Turkey's leading banks since 2012.
+      Specialised in treasury systems, Murex integration, and Java/Spring Boot backend development.
+      Currently working as a Murex Expert at Odeabank.
+    </p>
+    <p class="hero-desc" data-lang="tr">
+      2012'den beri Türkiye'nin önde gelen bankalarında hazine yazılımları geliştirmektedir.
+      Treasury sistemleri, Murex entegrasyonu ve Java/Spring Boot backend geliştirme konularında uzmanlaşmış.
+      Şu anda Odeabank'ta Murex Uzmanı olarak çalışmaktadır.
+    </p>
+
+    <div class="fix-banner" data-lang="en">
+      <span class="fix-pulse"></span>
+      <span class="fix-label">Murex Integration &amp; Architecture</span>
+      <span class="fix-sub">Workflow · Datamart · MxML · EOD / EOM · SQL Tuning</span>
+    </div>
+    <div class="fix-banner" data-lang="tr">
+      <span class="fix-pulse"></span>
+      <span class="fix-label">Murex Entegrasyonu &amp; Mimarisi</span>
+      <span class="fix-sub">Workflow · Datamart · MxML · EOD / EOM · SQL Tuning</span>
+    </div>
+
+    <div class="hero-tags">
+      <span class="tag tag-highlight">Murex</span>
+      <span class="tag" lang="en">Java &amp; Spring Boot</span>
+      <span class="tag">FIX Protocol</span>
+      <span class="tag">QuickFIX/J</span>
+      <span class="tag">React</span>
+      <span class="tag">SQL Tuning</span>
+      <span class="tag">PLSQL</span>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary" data-lang="en">Get in Touch</a>
+      <a href="#contact" class="btn-primary" data-lang="tr">İletişime Geç</a>
+      <a href="https://www.linkedin.com/in/volkanalb" target="_blank" class="btn-outline" lang="en">LinkedIn</a>
+    </div>
+  </div>
+
+  <aside class="profile-panel" aria-label="Professional profile">
+    <div class="profile-top"><span class="profile-monogram">VA</span><span class="profile-caption">TREASURY &amp; TECHNOLOGY</span></div>
+    <p class="profile-kicker" data-lang="en">Current role</p><p class="profile-kicker" data-lang="tr">Güncel görev</p>
+    <h2>Murex Expert<span>Odeabank</span></h2>
+    <div class="profile-divider"></div>
+    <div class="profile-facts"><div><strong>2012</strong><span data-lang="en">In the industry since</span><span data-lang="tr">Yılından beri sektörde</span></div><div><strong>10+</strong><span data-lang="en">Years with Murex</span><span data-lang="tr">Yıl Murex deneyimi</span></div></div>
+    <div class="profile-flow"><span>Murex</span><i>↔</i><span>Integration</span><i>↔</i><span>Treasury</span></div>
+    <p class="profile-note" data-lang="en">Connecting treasury expertise with reliable software.</p><p class="profile-note" data-lang="tr">Hazine uzmanlığını güvenilir yazılımlarla buluşturuyorum.</p>
+  </aside>
+
+  <div class="scroll-hint" data-lang="en">Scroll</div>
+  <div class="scroll-hint" data-lang="tr">Kaydır</div>
+</section>
+
+<!-- EXPERIENCE STRIP -->
+<div class="exp-strip">
+  <div class="exp-item">
+    <div class="exp-num">2012</div>
+    <div class="exp-label" data-lang="en">In the Industry Since</div>
+    <div class="exp-label" data-lang="tr">Yılından Beri Sektörde</div>
+  </div>
+  <div class="exp-item">
+    <div class="exp-num">4</div>
+    <div class="exp-label" data-lang="en">Major Banks</div>
+    <div class="exp-label" data-lang="tr">Büyük Banka</div>
+  </div>
+  <div class="exp-item">
+    <div class="exp-num">20+</div>
+    <div class="exp-label" data-lang="en">Projects Delivered</div>
+    <div class="exp-label" data-lang="tr">Tamamlanan Proje</div>
+  </div>
+  <div class="exp-item">
+    <div class="exp-num">9</div>
+    <div class="exp-label" data-lang="en">Key Competencies</div>
+    <div class="exp-label" data-lang="tr">Temel Yetkinlik</div>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <p class="section-label" data-lang="en">What I Do Best</p>
+  <p class="section-label" data-lang="tr">Uzmanlık Alanlarım</p>
+
+  <h2 class="section-title" data-lang="en">Core Expertise</h2>
+  <h2 class="section-title" data-lang="tr">Temel Uzmanlıklar</h2>
+
+  <div class="expertise-grid">
+
+    <!-- Murex — FEATURED -->
+    <div class="expertise-card featured" data-lang="en">
+      <div class="expertise-card-title">Murex Integration &amp; Architecture</div>
+      <div class="expertise-card-desc">
+        10+ years working with Murex across workflow design, Datamart reporting, environment
+        management and multiple major version upgrades (v26–v68). Specialist in
+        EOD/EOM automation, performance tuning and production support.
+      </div>
+      <div class="version-track" aria-label="Murex versions"><span>v26</span><span>v31</span><span>v34</span><span>v40</span><span>v41</span><span>v68</span></div>
+      <div class="expertise-tags">
+        <span class="expertise-tag">Murex Workflow</span>
+        <span class="expertise-tag">Datamart</span>
+        <span class="expertise-tag">MxML</span>
+        <span class="expertise-tag">EOD Automation</span>
+        <span class="expertise-tag">SQL Tuning</span>
+      </div>
+    </div>
+    <div class="expertise-card featured" data-lang="tr">
+      <div class="expertise-card-title">Murex Entegrasyonu &amp; Mimarisi</div>
+      <div class="expertise-card-desc">
+        Workflow tasarımı, Datamart raporlama, ortam yönetimi ve birden fazla büyük versiyon yükseltmesi
+        (v26–v68) dahil olmak üzere Murex ile 10+ yıl deneyim. EOD/EOM otomasyonu, performans
+        iyileştirme ve production destek konularında uzman.
+      </div>
+      <div class="version-track" aria-label="Murex versions"><span>v26</span><span>v31</span><span>v34</span><span>v40</span><span>v41</span><span>v68</span></div>
+      <div class="expertise-tags">
+        <span class="expertise-tag">Murex Workflow</span>
+        <span class="expertise-tag">Datamart</span>
+        <span class="expertise-tag">MxML</span>
+        <span class="expertise-tag">EOD Otomasyonu</span>
+        <span class="expertise-tag">SQL Tuning</span>
+      </div>
+    </div>
+
+    <!-- FIX Protocol -->
+    <div class="expertise-card" data-lang="en">
+      <div class="expertise-card-title">FIX Protocol &amp; Trading Connectivity</div>
+      <div class="expertise-card-desc">
+        Deep expertise in FIX Protocol (4.2–4.4-5.0) and QuickFIX/J. Designed and led the development
+        of Spring Boot-based FIX gateways connecting banks to major trading platforms including
+        Bloomberg, 360T and Reuters — handling real-time order routing, execution reports and
+        market data streams in high-availability production environments.
+      </div>
+      <div class="expertise-tags">
+        <span class="expertise-tag">FIX 4.2 / 4.4 / 5.0</span>
+        <span class="expertise-tag">QuickFIX/J</span>
+        <span class="expertise-tag" lang="en">Spring Boot</span>
+        <span class="expertise-tag">Bloomberg</span>
+        <span class="expertise-tag">360T</span>
+        <span class="expertise-tag">Reuters</span>
+      </div>
+    </div>
+    <div class="expertise-card" data-lang="tr">
+      <div class="expertise-card-title">FIX Protocol &amp; Trading Bağlantısı</div>
+      <div class="expertise-card-desc">
+        FIX Protocol (4.2–4.4-5.0) ve QuickFIX/J konularında derin uzmanlık. Bloomberg, 360T ve Reuters
+        gibi büyük işlem platformlarına banka bağlantısı sağlayan Spring Boot tabanlı FIX gateway'lerin
+        tasarımını ve geliştirme liderliğini üstlendi — gerçek zamanlı emir yönlendirme, işlem raporları
+        ve piyasa verisi akışlarını yüksek erişilebilirlik ortamında yönetiyor.
+      </div>
+      <div class="expertise-tags">
+        <span class="expertise-tag">FIX 4.2 / 4.4 / 5.0</span>
+        <span class="expertise-tag">QuickFIX/J</span>
+        <span class="expertise-tag" lang="en">Spring Boot</span>
+        <span class="expertise-tag">Bloomberg</span>
+        <span class="expertise-tag">360T</span>
+        <span class="expertise-tag">Reuters</span>
+      </div>
+    </div>
+
+    <!-- Java Backend -->
+    <div class="expertise-card" data-lang="en">
+      <div class="expertise-card-title">Java Backend &amp; Treasury Systems</div>
+      <div class="expertise-card-desc">
+        End-to-end Java/Spring Boot development for treasury products: core banking integrations,
+        market data pipelines, FX/commodity transaction flows, batch processes and SWIFT/EFT messaging.
+        Led multiple transformation projects converting legacy PLSQL to Java.
+      </div>
+      <div class="expertise-tags">
+        <span class="expertise-tag">Java</span>
+        <span class="expertise-tag" lang="en">Spring Boot</span>
+        <span class="expertise-tag">PLSQL</span>
+        <span class="expertise-tag">Oracle</span>
+        <span class="expertise-tag">React</span>
+      </div>
+    </div>
+    <div class="expertise-card" data-lang="tr">
+      <div class="expertise-card-title">Java Backend &amp; Treasury Sistemleri</div>
+      <div class="expertise-card-desc">
+        Treasury ürünleri için uçtan uca Java/Spring Boot geliştirme: core banking entegrasyonları,
+        piyasa verisi pipeline'ları, FX/emtia işlem akışları, batch süreçler ve SWIFT/EFT mesajlaşma.
+        Legacy PLSQL'i Java'ya dönüştüren birden fazla dönüşüm projesine liderlik etti.
+      </div>
+      <div class="expertise-tags">
+        <span class="expertise-tag">Java</span>
+        <span class="expertise-tag" lang="en">Spring Boot</span>
+        <span class="expertise-tag">PLSQL</span>
+        <span class="expertise-tag">Oracle</span>
+        <span class="expertise-tag">React</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label" data-lang="en">Open Source</p>
+  <p class="section-label" data-lang="tr">Açık Kaynak</p>
+
+  <h2 class="section-title" data-lang="en">Featured Project</h2>
+  <h2 class="section-title" data-lang="tr">Öne Çıkan Proje</h2>
+
+  <div class="projects-grid">
+    <div class="project-card" data-lang="en">
+      <div class="project-card-top">
+        <span class="project-badge">Open Source</span>
+      </div>
+      <div class="project-title">fix-protocol-gateway</div>
+      <div class="project-desc">
+        A production-grade FIX Protocol gateway built with Spring Boot and QuickFIX/J.
+        Establishes and manages FIX sessions to trading platforms, handles real-time
+        order routing, execution reports and market data — then forwards captured data
+        to downstream systems such as Murex. Designed for high-availability banking environments.
+      </div>
+      <div class="project-tech">
+        <span class="project-tech-tag">Java</span>
+        <span class="project-tech-tag" lang="en">Spring Boot</span>
+        <span class="project-tech-tag">QuickFIX/J</span>
+        <span class="project-tech-tag">FIX Protocol</span>
+        <span class="project-tech-tag">Murex</span>
+      </div>
+      <div class="project-footer">
+        <a href="https://github.com/volkanalb/fix-trade-gateway" target="_blank" class="btn-outline">Github</a>
+      </div>
+    </div>
+    <div class="project-card" data-lang="tr">
+      <div class="project-card-top">
+        <span class="project-badge">Açık Kaynak</span>
+      </div>
+      <div class="project-title">fix-protocol-gateway</div>
+      <div class="project-desc">
+        Spring Boot ve QuickFIX/J ile geliştirilmiş production kalitesinde bir FIX Protocol gateway.
+        İşlem platformlarıyla FIX oturumlarını kurar ve yönetir; gerçek zamanlı emir yönlendirme,
+        işlem raporları ve piyasa verilerini işleyerek Murex gibi downstream sistemlere iletir.
+        Yüksek erişilebilirlik gerektiren bankacılık ortamları için tasarlanmıştır.
+      </div>
+      <div class="project-tech">
+        <span class="project-tech-tag">Java</span>
+        <span class="project-tech-tag" lang="en">Spring Boot</span>
+        <span class="project-tech-tag">QuickFIX/J</span>
+        <span class="project-tech-tag">FIX Protocol</span>
+        <span class="project-tech-tag">Murex</span>
+      </div>
+      <div class="project-footer">
+        <a href="https://github.com/volkanalb/fix-trade-gateway" target="_blank" class="btn-outline">Github</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <p class="section-label" data-lang="en">Small tools, useful results</p><p class="section-label" data-lang="tr">Küçük araçlar, pratik çözümler</p>
+  <h2 class="section-title" data-lang="en">Developer Tools</h2><h2 class="section-title" data-lang="tr">Geliştirici Araçları</h2>
+  <ToolsGrid />
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label" data-lang="en">Get in Touch</p>
+  <p class="section-label" data-lang="tr">İletişim</p>
+
+  <h2 class="section-title" data-lang="en">Let's work together</h2>
+  <h2 class="section-title" data-lang="tr">Birlikte çalışalım</h2>
+
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:volkanalb@gmail.com">
+      <div class="contact-card-icon">✉</div>
+      <div class="contact-card-label" data-lang="en">Email</div>
+      <div class="contact-card-label" data-lang="tr">E-posta</div>
+      <div class="contact-card-value">volkanalb@gmail.com</div>
+    </a>
+    <a class="contact-card" href="tel:+905546784313">
+      <div class="contact-card-icon">☎</div>
+      <div class="contact-card-label" data-lang="en">Phone</div>
+      <div class="contact-card-label" data-lang="tr">Telefon</div>
+      <div class="contact-card-value">+90 (554) 678 4313</div>
+    </a>
+    <a class="contact-card" href="https://www.linkedin.com/in/volkanalb" target="_blank">
+      <div class="contact-card-icon">in</div>
+      <div class="contact-card-label" lang="en">LinkedIn</div>
+      <div class="contact-card-value">linkedin.com/in/volkanalb</div>
+    </a>
+    <div class="contact-card" style="cursor:default;">
+      <div class="contact-card-icon">⌖</div>
+      <div class="contact-card-label" data-lang="en">Location</div>
+      <div class="contact-card-label" data-lang="tr">Konum</div>
+      <div class="contact-card-value">Ankara, Türkiye</div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+</BaseLayout>

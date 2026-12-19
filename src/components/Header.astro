@@ -1,0 +1,29 @@
+---
+import { tools } from '../data/tools.js';
+---
+<nav>
+  <div class="nav-logo">VA</div>
+  <button class="menu-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="/#hero" data-lang="en">About</a><a href="/#hero" data-lang="tr">Hakkımda</a></li>
+    <li><a href="/#expertise" data-lang="en">Expertise</a><a href="/#expertise" data-lang="tr">Uzmanlık</a></li>
+    <li><a href="/#projects" data-lang="en">Projects</a><a href="/#projects" data-lang="tr">Projeler</a></li>
+    <li>
+      <details class="tools-dropdown">
+        <summary><span data-lang="en">Tools</span><span data-lang="tr">Araçlar</span></summary>
+        <div class="tools-dropdown-panel">
+          <ul class="tools-dropdown-list" aria-label="Tools">
+            {tools.map(tool => <li><a href={tool.href} lang="en">{tool.title}</a></li>)}
+          </ul>
+          <div class="tools-dropdown-all"><a href="/#tools" data-lang="en">All tools →</a><a href="/#tools" data-lang="tr">Tüm araçlar →</a></div>
+        </div>
+      </details>
+    </li>
+    <li><a href="/#contact" data-lang="en">Contact</a><a href="/#contact" data-lang="tr">İletişim</a></li>
+  </ul>
+  <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch theme"><span aria-hidden="true">☀</span></button>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('tr')">TR</button>
+  </div>
+</nav>
