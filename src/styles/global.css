@@ -37,6 +37,7 @@
     }
 
     .nav-logo {
+      text-decoration: none;
       font-family: 'Playfair Display', serif;
       font-size: 1.15rem;
       color: var(--gold);
