@@ -37,6 +37,6 @@ Eski `/xml-beautifier.html` adresi yeni araç sayfasına yönlenir.
 ## GitHub Pages
 
 Repository → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-Workflow, `master` dalına merge/push yapıldığında derleyip yayınlar. Yayın dalınız farklıysa
+Workflow yalnızca `master` dalına merge/push yapıldığında derleyip yayınlar; `dev` push ve PR olaylarında çalışmaz. Yayın dalınız farklıysa
 `.github/workflows/deploy.yml` içindeki `branches` değerini değiştirin.
 Özel alan adı `public/CNAME` içinde `volkan.ltd` olarak korunur.
