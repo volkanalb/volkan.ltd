@@ -3,19 +3,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('portfolio-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
+      ? savedTheme : (systemTheme.matches ? 'dark' : 'light');
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Volkan Albayrak — Murex Expert</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y1R0YYR7GD"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  
-    gtag('config', 'G-Y1R0YYR7GD');
-  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -718,6 +716,64 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .hero-eyebrow, .hero-name, .hero-title, .hero-desc, .fix-banner, .hero-tags, .hero-cta, .exp-strip, .scroll-hint { opacity: 1; }
     }
+
+    /* Color themes */
+    :root { color-scheme: dark; }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --navy: #f8f6f1;
+      --navy-mid: #eeebe3;
+      --cream: #14253b;
+      --text: #33445a;
+      --text-dim: #596474;
+      --gold: #826018;
+      --gold-light: #745313;
+      --border: rgba(108, 87, 45, .23);
+    }
+    .theme-toggle { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; margin-left: 1rem; background: transparent; color: var(--gold); border: 1px solid var(--border); font-size: 1.2rem; cursor: pointer; border-radius: 50%; }
+    .theme-toggle:hover { background: rgba(201,168,76,.12); border-color: var(--gold); }
+    [data-theme="light"] nav { background: rgba(248,246,241,.94); }
+    [data-theme="light"] .hero-bg { background: radial-gradient(ellipse 60% 70% at 85% 45%, #d6c49838, transparent 75%), radial-gradient(ellipse 60% 80% at 0% 100%, #d9e4ef60, transparent 70%); }
+    [data-theme="light"] .hero-lines { opacity: .08; }
+    [data-theme="light"] .profile-panel { background: linear-gradient(145deg, #fffefa, #efebe1); border-color: #b8a47780; box-shadow: 0 24px 70px #25334a0d; }
+    [data-theme="light"] .expertise-card,
+    [data-theme="light"] .project-card,
+    [data-theme="light"] .contact-card { background: #fffefa; box-shadow: 0 8px 30px #25334a04; }
+    [data-theme="light"] .expertise-card.featured { background: linear-gradient(145deg, #f2e8ce80, #fffefa); }
+    [data-theme="light"] .project-card:hover,
+    [data-theme="light"] .contact-card:hover { background: #f1ead9; }
+    [data-theme="light"] .expertise-card:hover { border-color: var(--gold); }
+    [data-theme="light"] .fix-banner { background: #f1e8d570; }
+    [data-theme="light"] .tag-highlight { background: #efe3c9; }
+    [data-theme="light"] .expertise-card.featured .expertise-tag { border-color: #82601855; }
+    [data-theme="light"] .project-badge { border-color: #82601866; }
+    [data-theme="light"] .btn-primary,
+    [data-theme="light"] .lang-btn.active,
+    [data-theme="light"] .lang-btn:hover,
+    [data-theme="light"] .expertise-card.featured::before,
+    [data-theme="light"] .version-track span:last-child { color: #fffdf7; }
+    [data-theme="light"] .version-track span { border-color: #82601855; }
+    @media (max-width: 768px) {
+      .theme-toggle { margin-left: 0; }
+      [data-theme="light"] .nav-links { background: #f8f6f1; }
+    }
+
+    [hidden] { display: none !important; }
+    .privacy-link { background: none; border: 0; color: var(--text-dim); text-decoration: underline; cursor: pointer; font: inherit; font-size: .8rem; padding: .4rem; }
+    .consent-banner { position: fixed; bottom: 1rem; left: 1rem; right: 1rem; z-index: 200; max-width: 960px; margin: auto; padding: 1.4rem; background: var(--navy); color: var(--text); border: 1px solid var(--border); box-shadow: 0 8px 40px #0003; border-radius: 6px; }
+    .consent-banner h2 { font-size: 1rem; color: var(--cream); margin-bottom: .5rem; }
+    .consent-banner p { font-size: .85rem; }
+    .consent-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+    .consent-button { padding: .65rem 1rem; min-height: 44px; background: transparent; color: var(--gold); border: 1px solid var(--gold); cursor: pointer; font: inherit; font-size: .85rem; border-radius: 3px; }
+    .consent-button:hover { background: rgba(201,168,76,.12); }
+    .privacy-dialog { width: min(680px, calc(100% - 2rem)); max-height: 85dvh; overflow: auto; margin: auto; padding: 1.8rem; background: var(--navy); color: var(--text); border: 1px solid var(--border); border-radius: 6px; }
+    .privacy-dialog::backdrop { background: #0009; }
+    .privacy-dialog h2 { color: var(--cream); font-size: 1.4rem; margin-bottom: 1rem; }
+    .privacy-dialog h3 { color: var(--cream); font-size: 1rem; margin-top: 1.2rem; }
+    .privacy-dialog p { font-size: .88rem; margin-block: .6rem; }
+    .privacy-dialog a { color: var(--gold); }
+    .privacy-dialog label { display: flex; gap: .7rem; align-items: center; margin-top: 1.2rem; }
+    .privacy-dialog input { width: 20px; height: 20px; accent-color: var(--gold); }
   </style>
 </head>
 <body class="lang-en">
@@ -732,6 +788,7 @@
     <li><a href="#projects" data-lang="en">Projects</a><a href="#projects" data-lang="tr">Projeler</a></li>
     <li><a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="tr">İletişim</a></li>
   </ul>
+  <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch theme"><span aria-hidden="true">☀</span></button>
   <div class="lang-toggle">
     <button class="lang-btn active" onclick="setLang('en')">EN</button>
     <button class="lang-btn" onclick="setLang('tr')">TR</button>
@@ -787,7 +844,7 @@
     <div class="hero-cta">
       <a href="#contact" class="btn-primary" data-lang="en">Get in Touch</a>
       <a href="#contact" class="btn-primary" data-lang="tr">İletişime Geç</a>
-      <a href="https://www.linkedin.com/in/volkanalb" target="_blank" class="btn-outline">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/volkanalb" target="_blank" class="btn-outline" lang="en">LinkedIn</a>
     </div>
   </div>
 
@@ -1023,7 +1080,7 @@
     </a>
     <a class="contact-card" href="https://www.linkedin.com/in/volkanalb" target="_blank">
       <div class="contact-card-icon">in</div>
-      <div class="contact-card-label">LinkedIn</div>
+      <div class="contact-card-label" lang="en">LinkedIn</div>
       <div class="contact-card-value">linkedin.com/in/volkanalb</div>
     </a>
     <div class="contact-card" style="cursor:default;">
@@ -1040,12 +1097,56 @@
   <span class="footer-logo">Volkan Albayrak</span>
   <span class="footer-copy" data-lang="en">© 2025 — Treasury Software Engineering</span>
   <span class="footer-copy" data-lang="tr">© 2025 — Hazine Yazılım Mühendisliği</span>
+  <button class="privacy-link" type="button" onclick="openPrivacy()"><span data-lang="tr">Gizlilik ve çerez tercihleri</span><span data-lang="en">Privacy &amp; cookie preferences</span></button>
 </footer>
+
+<aside id="consent-banner" class="consent-banner" aria-label="Cookie preferences" hidden>
+  <h2 data-lang="tr">Gizlilik tercihleriniz</h2><h2 data-lang="en">Your privacy preferences</h2>
+  <p data-lang="tr">Dil ve tema tercihleriniz bu tarayıcıda saklanır. Ziyaretleri ölçmek için Google Analytics kullanmak istiyorum; yalnızca kabul ederseniz etkinleşir. Reddetmeniz sitenin kullanımını etkilemez. Tercihinizi alt menüden değiştirebilirsiniz.</p>
+  <p data-lang="en">Your language and theme preferences are stored in this browser. I would like to use Google Analytics to measure visits; it only activates if you accept. Rejecting does not affect the site. You can change your choice in the footer.</p>
+  <div class="consent-actions">
+    <button class="consent-button" type="button" onclick="saveConsent(true)"><span data-lang="tr">Kabul et</span><span data-lang="en">Accept</span></button>
+    <button class="consent-button" type="button" onclick="saveConsent(false)"><span data-lang="tr">Reddet</span><span data-lang="en">Reject</span></button>
+    <button class="consent-button" type="button" onclick="openPrivacy()"><span data-lang="tr">Tercihler</span><span data-lang="en">Preferences</span></button>
+  </div>
+</aside>
+<dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-title" tabindex="-1">
+  <h2 id="privacy-title"><span data-lang="tr">Gizlilik ve çerez tercihleri</span><span data-lang="en">Privacy &amp; cookie preferences</span></h2>
+  <div data-lang="tr">
+    <p>Bu kişisel portföyün veri sorumlusu Volkan Albayrak’tır. Gizlilik talepleriniz ve KVKK kapsamındaki haklarınız için <a href="mailto:volkanalb@gmail.com">volkanalb@gmail.com</a> üzerinden iletişime geçebilirsiniz.</p>
+    <h3>Dil, tema ve onay kaydı</h3>
+    <p>Seçtiğiniz dil ve tema, talep ettiğiniz görünümü hatırlamak amacıyla cihazınızdaki localStorage alanında tutulur (portfolio-language, portfolio-theme). Bu kayıtlar tarayıcı verileri temizlenene kadar kalır. Analitik kararınız portfolio-consent kaydında 180 gün hatırlanır. Bu tercihler sunucuya gönderilmez.</p>
+    <h3>İsteğe bağlı ziyaret analizi</h3>
+    <p>Yalnızca açık rızanızla Google Analytics (Google) yüklenir. Ziyaret edilen sayfa, yönlendiren adres, tarayıcı/cihaz bilgileri ve etkileşimler ziyaret istatistikleri için işlenebilir; Google’a iletilebilir ve yurt dışında işlenebilir. _ga ve _ga_* birinci taraf çerezlerinin bu sitede ayarlanan süresi en fazla 180 gündür; yenilenebilir. Analitik için rıza vermek zorunda değilsiniz.</p>
+    <p>Rızanızı bu panelden geri alabilirsiniz; analitik durdurulur ve bu site üzerinden erişilebilen Google Analytics çerezleri silinir. Önceden iletilen veriler bu işlemle silinmez. Google’ın veri işlemesi hakkında: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>.</p>
+    <h3>Yazı tipleri</h3><p>Yazı tipleri Google Fonts üzerinden yüklenir. Bu işlem sırasında IP adresi ve tarayıcıya ilişkin teknik bağlantı bilgileri Google’a iletilir. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>.</p>
+    <h3>Barındırma</h3><p>Sayfa GitHub Pages üzerinde barındırılır. Sayfa istenirken IP adresi gibi teknik bağlantı bilgileri barındırma sağlayıcısına iletilir. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Gizlilik Bildirimi</a>.</p>
+  </div>
+  <div data-lang="en">
+    <p>Volkan Albayrak is the controller of this personal portfolio. For privacy requests and your rights under Turkish data protection law, contact <a href="mailto:volkanalb@gmail.com">volkanalb@gmail.com</a>.</p>
+    <h3>Language, theme and consent record</h3>
+    <p>Your selected language and theme are stored in localStorage to remember the appearance you request (portfolio-language, portfolio-theme), until browser data is cleared. Your analytics choice is remembered for 180 days in portfolio-consent. These preferences are not sent to a server.</p>
+    <h3>Optional visitor analytics</h3>
+    <p>Google Analytics (Google) loads only with your explicit consent. Page visits, referring URLs, browser/device information and interactions may be processed for visitor statistics, sent to Google and processed abroad. This site configures first-party _ga and _ga_* cookies to expire after at most 180 days; they may be renewed. Analytics consent is optional.</p>
+    <p>You can withdraw consent here. Analytics stops and accessible Google Analytics cookies on this site are removed. This does not delete data already transmitted. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s Privacy Policy</a> for its processing practices.</p>
+    <h3>Fonts</h3><p>Fonts are loaded from Google Fonts. Your IP address and technical browser connection information are sent to Google when loading fonts. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+    <h3>Hosting</h3><p>This site is hosted on GitHub Pages. Technical connection information such as your IP address is sent to the hosting provider when requesting a page. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</p>
+  </div>
+  <label><input id="analytics-choice" type="checkbox"><span data-lang="tr">Google Analytics’e izin veriyorum (isteğe bağlı)</span><span data-lang="en">Allow Google Analytics (optional)</span></label>
+  <div class="consent-actions">
+    <button class="consent-button" type="button" onclick="saveConsent(document.getElementById('analytics-choice').checked)"><span data-lang="tr">Tercihimi kaydet</span><span data-lang="en">Save preference</span></button>
+    <button class="consent-button" type="button" onclick="saveConsent(false)"><span data-lang="tr">Analitiği reddet</span><span data-lang="en">Reject analytics</span></button>
+    <button class="consent-button" type="button" onclick="document.getElementById('privacy-dialog').close()"><span data-lang="tr">Kapat</span><span data-lang="en">Close</span></button>
+  </div>
+</dialog>
 
 <script>
   function setLang(lang) {
+    if (lang !== 'en' && lang !== 'tr') return;
     document.body.className = 'lang-' + lang;
     document.documentElement.lang = lang;
+    try { localStorage.setItem('portfolio-language', lang); } catch (e) {}
+    updateThemeButton();
     document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === lang.toUpperCase())));
     document.querySelectorAll('.lang-btn').forEach(b => {
       b.classList.toggle('active', b.textContent === lang.toUpperCase());
@@ -1061,7 +1162,90 @@
   }
   document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', closeMenu));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-  setLang('en');
+  function updateThemeButton() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const tr = document.documentElement.lang === 'tr';
+    const button = document.querySelector('.theme-toggle');
+    button.setAttribute('aria-label', tr ? (dark ? 'Aydınlık moda geç' : 'Karanlık moda geç') : (dark ? 'Switch to light mode' : 'Switch to dark mode'));
+    button.title = button.getAttribute('aria-label');
+    button.querySelector('span').textContent = dark ? '☀' : '☾';
+  }
+  function toggleTheme() {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    savedTheme = next;
+    try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
+    updateThemeButton();
+  }
+  systemTheme.addEventListener('change', e => {
+    if (savedTheme === 'light' || savedTheme === 'dark') return;
+    document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+    updateThemeButton();
+  });
+  let savedLanguage;
+  try { savedLanguage = localStorage.getItem('portfolio-language'); } catch (e) {}
+  setLang(savedLanguage === 'tr' ? 'tr' : 'en');
+
+  const analyticsId = 'G-Y1R0YYR7GD';
+  const consentLifetime = 180 * 24 * 60 * 60 * 1000;
+  let analyticsLoaded = false;
+  let consentChoice = null;
+  function readConsent() {
+    try {
+      const value = JSON.parse(localStorage.getItem('portfolio-consent'));
+      if (value && value.version === 1 && typeof value.analytics === 'boolean' &&
+          Number.isFinite(value.timestamp) && value.timestamp <= Date.now() && Date.now() - value.timestamp < consentLifetime) return value;
+    } catch (e) {}
+    return null;
+  }
+  function startAnalytics() {
+    window['ga-disable-' + analyticsId] = false;
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', analyticsId, {
+      cookie_expires: 180 * 24 * 60 * 60,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
+    document.head.appendChild(script);
+  }
+  function clearAnalyticsCookies() {
+    const host = location.hostname;
+    const domains = ['', ...host.split('.').map((_, i) => host.split('.').slice(i).join('.'))];
+    document.cookie.split(';').forEach(cookie => {
+      const name = cookie.split('=')[0].trim();
+      if (!/^_ga(?:_|$)/.test(name)) return;
+      domains.forEach(domain => {
+        document.cookie = name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '') + '; SameSite=Lax';
+      });
+    });
+  }
+  function saveConsent(analytics) {
+    consentChoice = {version: 1, analytics, timestamp: Date.now()};
+    try { localStorage.setItem('portfolio-consent', JSON.stringify(consentChoice)); } catch (e) {}
+    window['ga-disable-' + analyticsId] = !analytics;
+    const reloadRequired = !analytics && analyticsLoaded;
+    if (analytics) startAnalytics(); else clearAnalyticsCookies();
+    document.getElementById('consent-banner').hidden = true;
+    document.getElementById('privacy-dialog').close();
+    if (reloadRequired) location.reload();
+  }
+  function openPrivacy() {
+    document.getElementById('analytics-choice').checked = consentChoice?.analytics === true;
+    document.getElementById('privacy-dialog').showModal();
+  }
+  consentChoice = readConsent();
+  window['ga-disable-' + analyticsId] = consentChoice?.analytics !== true;
+  if (consentChoice?.analytics === true) startAnalytics();
+  else clearAnalyticsCookies();
+  document.getElementById('consent-banner').hidden = consentChoice !== null;
+
 </script>
 </body>
 </html>
