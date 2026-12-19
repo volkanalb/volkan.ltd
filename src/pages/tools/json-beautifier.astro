@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="JSON Beautifier — Volkan Albayrak" description="Format, validate and minify JSON locally in your browser with this free JSON Beautifier.">
+<main class="tool-main">
+  <div class="tool-intro">
+    <p class="section-label" data-lang="en">Developer Tools / JSON</p><p class="section-label" data-lang="tr">Geliştirici Araçları / JSON</p>
+    <h1 class="section-title">JSON Beautifier</h1>
+    <p data-lang="en">Format, validate or minify JSON. Processing takes place in your browser; JSON is never uploaded or saved. Number values and key order are preserved.</p>
+    <p data-lang="tr">JSON biçimlendir, doğrula veya sıkıştır. İşlemler tarayıcında yapılır; JSON içeriği yüklenmez ve kaydedilmez. Sayı değerleri ve anahtar sırası korunur.</p>
+  </div>
+  <div class="tool-toolbar">
+    <button class="consent-button" type="button" id="format-json"><span data-lang="tr">Biçimlendir</span><span data-lang="en">Beautify</span></button>
+    <button class="consent-button" type="button" id="minify-json"><span data-lang="tr">Sıkıştır</span><span data-lang="en">Minify</span></button>
+    <button class="consent-button" type="button" id="validate-json"><span data-lang="tr">Doğrula</span><span data-lang="en">Validate</span></button>
+    <label for="json-indent"><span data-lang="tr">Girinti</span><span data-lang="en">Indent</span></label>
+    <select id="json-indent"><option value="2">2</option><option value="4">4</option></select>
+    <button class="consent-button" type="button" id="sample-json"><span data-lang="tr">Örnek</span><span data-lang="en">Example</span></button>
+    <button class="consent-button" type="button" id="clear-json"><span data-lang="tr">Temizle</span><span data-lang="en">Clear</span></button>
+  </div>
+  <div class="editor-grid">
+    <div><label for="json-input"><span data-lang="tr">JSON girdisi</span><span data-lang="en">JSON input</span></label><textarea id="json-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder={'{"name":"Volkan","skills":["Murex","Java"]}'}></textarea></div>
+    <div><label for="json-output"><span data-lang="tr">Sonuç</span><span data-lang="en">Output</span></label><textarea id="json-output" readonly spellcheck="false"></textarea></div>
+  </div>
+  <p id="json-status" class="tool-status" role="status" aria-live="polite"></p>
+  <div class="tool-toolbar">
+    <button class="consent-button" type="button" id="copy-json"><span data-lang="tr">Sonucu kopyala</span><span data-lang="en">Copy output</span></button>
+    <button class="consent-button" type="button" id="download-json"><span data-lang="tr">JSON indir</span><span data-lang="en">Download JSON</span></button>
+    <a class="privacy-link" href="/#tools"><span data-lang="tr">← Tüm araçlar</span><span data-lang="en">← All tools</span></a>
+  </div>
+</main>
+<script slot="scripts" is:inline type="module" src="/scripts/json-beautifier.js"></script>
+</BaseLayout>
