@@ -3,7 +3,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PrivacyPanel from '../components/PrivacyPanel.astro';
 import '../styles/global.css';
+import { tools } from '../data/tools.js';
 interface Props { title?: string; description?: string; }
+const currentTool = tools.find(tool => tool.href === Astro.url.pathname);
 const { title = 'Volkan Albayrak — Murex Expert', description = 'Murex Expert with experience in treasury software engineering since 2012. Murex integration, Java and FIX connectivity.' } = Astro.props;
 ---
 <!doctype html>
@@ -27,11 +29,14 @@ const { title = 'Volkan Albayrak — Murex Expert', description = 'Murex Expert 
 </head>
 <body class="lang-en">
   <Header />
+  {currentTool && <div class="page-favorite"><button class="favorite-toggle" type="button" data-favorite={currentTool.slug} data-tool-title={currentTool.title} aria-pressed="false" aria-label={`Favorite / Favori: ${currentTool.title}`}><span aria-hidden="true">☆</span></button><a href="/tools/favorites.html"><span data-lang="tr">Favori araçlarım</span><span data-lang="en">My favorite tools</span></a></div>}
   <slot />
+  <p id="favorite-status" class="favorite-status" role="status" aria-live="polite"></p>
   <Footer />
   <PrivacyPanel />
   <script is:inline src="/scripts/site.js"></script>
   <script is:inline src="/scripts/tools-menu.js"></script>
+  <script is:inline src="/scripts/favorites.js"></script>
   <slot name="scripts" />
 </body>
 </html>

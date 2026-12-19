@@ -1,14 +1,17 @@
 ---
 import { tools } from '../data/tools.js';
+interface Props { favoritesOnly?: boolean; }
+const { favoritesOnly = false } = Astro.props;
 ---
-<div class="tools-grid">
+<div class="tools-grid" data-favorites-only={favoritesOnly ? 'true' : undefined}>
   {tools.map(tool => (
-    <a class="tool-link" href={tool.href}>
-      <h3>{tool.title} <span aria-hidden="true">↗</span></h3>
-      <p data-lang="en">{tool.description.en}</p>
-      <p data-lang="tr">{tool.description.tr}</p>
-      <span class="tool-open" data-lang="en">Open tool →</span>
-      <span class="tool-open" data-lang="tr">Aracı aç →</span>
-    </a>
+    <article class="tool-link" data-tool-card={tool.slug} hidden={favoritesOnly}>
+      <div class="tool-card-heading">
+        <h3><a href={tool.href}>{tool.title} <span aria-hidden="true">↗</span></a></h3>
+        <button class="favorite-toggle" type="button" data-favorite={tool.slug} data-tool-title={tool.title} aria-pressed="false" aria-label={`Favorite / Favori: ${tool.title}`}><span aria-hidden="true">☆</span></button>
+      </div>
+      <p data-lang="en">{tool.description.en}</p><p data-lang="tr">{tool.description.tr}</p>
+      <a class="tool-open" href={tool.href}><span data-lang="en">Open tool →</span><span data-lang="tr">Aracı aç →</span></a>
+    </article>
   ))}
 </div>

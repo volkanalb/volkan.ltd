@@ -831,3 +831,27 @@
 .cron-help p { font-size: .88rem; margin-top: 1rem; }
 .cron-settings :focus-visible, .cron-fields input:focus-visible, .cron-expression-row input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 @media(max-width: 600px) { .cron-settings { grid-template-columns: minmax(0, 1fr); } .cron-result { padding: 1rem; } .cron-presets .consent-button { flex: 1 1 130px; } }
+
+/* Local favorites and shared utility workbench */
+.tool-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; }
+.tool-card-heading a { color: inherit; text-decoration: none; }
+.tool-card-heading a:hover { text-decoration: underline; }
+.favorite-toggle { flex-shrink: 0; display: inline-grid; place-items: center; width: 42px; height: 42px; background: transparent; border: 1px solid var(--border); border-radius: 50%; color: var(--gold); font-size: 1.4rem; cursor: pointer; }
+.favorite-toggle[aria-pressed="true"] { background: rgba(201,168,76,.15); border-color: var(--gold); }
+.page-favorite { max-width: 1280px; margin: auto; padding: 6.5rem 2rem 0; display: flex; justify-content: flex-end; align-items: center; gap: .6rem; }
+.page-favorite a, .favorites-empty a { color: var(--gold); font-size: .85rem; }
+.page-favorite + .tool-main { padding-top: 2rem; }
+.favorites-empty { padding-block: 2rem; color: var(--text-dim); }
+.favorite-status { padding-inline: 1.5rem; color: var(--text-dim); font-size: .8rem; }
+.favorite-status:empty { display: none; }
+.utility-options input { max-width: 100px; padding: .6rem; border: 1px solid var(--border); background: var(--navy-mid); color: var(--cream); font: inherit; }
+.utility-hint { margin: 1rem 0; color: var(--text-dim); font-size: .85rem; }
+.utility-actions { margin-top: 1rem; }
+.output-only { grid-template-columns: minmax(0, 1fr); }
+.consent-button:disabled { opacity: .5; cursor: wait; }
+.fix-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); margin-block: 1.5rem; }
+.fix-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85rem; }
+.fix-table th, .fix-table td { border-bottom: 1px solid var(--border); padding: .7rem; vertical-align: top; }
+.fix-table th { color: var(--gold); }
+.fix-table td { overflow-wrap: anywhere; max-width: 350px; white-space: pre-wrap; }
+@media(max-width: 768px) { .page-favorite { padding: 6rem 1.5rem 0; } .page-favorite + .tool-main { padding-top: 1.5rem; } }

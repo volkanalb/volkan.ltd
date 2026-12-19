@@ -58,3 +58,27 @@ Saat dilimi IANA adıyla seçilir; yaz/kış saati davranışı hedef çalışt�
 ayrıca doğrulanmalıdır.
 
 Testler: `npm test`. Master yayın akışı testleri derlemeden önce çalıştırır.
+
+## Yerel favoriler
+
+`/tools/favorites.html` sayfası araç kartlarındaki ve araç sayfalarındaki yıldızlarla
+oluşturulan listeyi gösterir. Seçimler yalnızca tarayıcıda `portfolio-favorite-tools`
+localStorage kaydında tutulur; araç girdileri kaydedilmez. Aynı tarayıcıdaki
+sekmeler `storage` olayıyla güncellenir. Depolama engelliyse kullanıcıya bilgi verilir.
+
+## Ek araçlar
+
+Timestamp, SQL Formatter, JSON ↔ YAML, URL Encode/Decode, Base64, UUID v4 ve FIX
+Message Viewer, `src/data/utility-tools.js` listesinden ve ortak
+`UtilityWorkbench.astro` bileşeninden üretilir. İşlemler `src/lib/utility.js` ve
+`src/scripts/utility-workbench.js` içindedir. YAML ve SQL kütüphaneleri yalnızca
+ilgili işlem kullanıldığında yüklenir.
+
+- Timestamp: Unix saniye/milisaniye veya açık saat dilimli ISO tarihleri.
+- YAML: tek belge, büyük tam sayı koruması; ondalıklar JavaScript hassasiyetinde.
+- SQL: biçimlendirme; sorgu çalıştırma veya veritabanı doğrulaması yoktur.
+- Base64: standart ve URL-safe; UTF-8 metin, ikili dosya desteği yoktur.
+- UUID: tarayıcı `crypto.randomUUID()` ile v4; en fazla 100 adet.
+- FIX: alan görüntüleyici; şema, grup yapısı ve checksum doğrulayıcısı değildir.
+
+Tarayıcıda kullanılan üçüncü taraf kütüphanelerin lisans bildirimleri: [third-party-notices.txt](public/third-party-notices.txt).

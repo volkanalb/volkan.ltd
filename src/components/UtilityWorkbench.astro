@@ -1,0 +1,41 @@
+---
+const { tool } = Astro.props;
+const { kind } = tool;
+const actions = {
+  timestamp: [['convert','Dönüştür','Convert']], sql: [['format','Biçimlendir','Format']],
+  yaml: [['json-yaml','JSON → YAML','JSON → YAML'],['yaml-json','YAML → JSON','YAML → JSON']],
+  url: [['encode','Kodla','Encode'],['decode','Çöz','Decode']], base64: [['encode','Kodla','Encode'],['decode','Çöz','Decode']],
+  uuid: [['generate','UUID oluştur','Generate UUIDs']], fix: [['inspect','Mesajı incele','Inspect message']],
+};
+---
+<main class="tool-main" id="utility-tool" data-kind={kind}>
+  <div class="tool-intro"><p class="section-label" data-lang="tr">Geliştirici Araçları</p><p class="section-label" data-lang="en">Developer Tools</p><h1 class="section-title">{tool.title}</h1><p data-lang="tr">{tool.description.tr} İşlemler tarayıcınızda yapılır; girdileriniz kaydedilmez veya sunucuya gönderilmez.</p><p data-lang="en">{tool.description.en} Processing happens in your browser; inputs are not saved or uploaded.</p></div>
+  <form id="utility-form">
+    <div class="tool-toolbar utility-options">
+      <label for="utility-action"><span data-lang="tr">İşlem</span><span data-lang="en">Action</span></label>
+      <select id="utility-action">{actions[kind].map(([value,tr,en]) => <option value={value} data-tr={tr} data-en={en}>{en}</option>)}</select>
+      {kind === 'timestamp' && <><label for="timestamp-unit"><span data-lang="tr">Sayısal girdi birimi</span><span data-lang="en">Numeric input unit</span></label><select id="timestamp-unit"><option value="seconds" data-tr="Saniye" data-en="Seconds">Seconds</option><option value="milliseconds" data-tr="Milisaniye" data-en="Milliseconds">Milliseconds</option></select><button class="consent-button" type="button" id="utility-now"><span data-lang="tr">Şu an</span><span data-lang="en">Now</span></button></>}
+      {kind === 'sql' && <><label for="sql-language"><span data-lang="tr">SQL lehçesi</span><span data-lang="en">SQL dialect</span></label><select id="sql-language"><option value="sql">SQL</option><option value="plsql">Oracle PL/SQL</option><option value="postgresql">PostgreSQL</option><option value="mysql">MySQL</option><option value="tsql">T-SQL</option></select></>}
+      {kind === 'base64' && <><label for="base64-variant">Base64</label><select id="base64-variant"><option value="standard">Standard</option><option value="url">URL-safe</option></select></>}
+      {kind === 'uuid' && <><label for="uuid-count"><span data-lang="tr">Adet (1–100)</span><span data-lang="en">Count (1–100)</span></label><input id="uuid-count" type="number" min="1" max="100" value="1" required /></>}
+    </div>
+    {kind === 'timestamp' && <p class="utility-hint" data-lang="tr">Örnek: 1767225600 veya 2026-01-01T03:00:00+03:00. ISO girdisinde Z veya saat dilimi farkı zorunludur.</p>}
+    {kind === 'timestamp' && <p class="utility-hint" data-lang="en">Example: 1767225600 or 2026-01-01T03:00:00+03:00. ISO input requires Z or an explicit offset.</p>}
+    {kind === 'sql' && <><p class="utility-hint" data-lang="tr">Yalnızca biçimlendirir; sorgu çalıştırmaz veya SQL’in veritabanında geçerli olduğunu doğrulamaz.</p><p class="utility-hint" data-lang="en">Formatting only: queries are not executed or validated against a database.</p></>}
+    {kind === 'yaml' && <><p class="utility-hint" data-lang="tr">Tek YAML belgesi; tekrar eden anahtarlar, döngüsel referanslar ve JSON’a uygun olmayan değerler reddedilir. Büyük tam sayılar korunur; ondalık sayılar JavaScript sayı hassasiyetine tabidir.</p><p class="utility-hint" data-lang="en">Single YAML document; duplicate keys, cyclic aliases and non-JSON values are rejected. Large integers are preserved; decimals use JavaScript number precision.</p></>}
+    {kind === 'url' && <><p class="utility-hint" data-lang="tr">Bileşen kodlaması kullanır: boşluk %20 olur. Çözmede + karakteri boşluğa çevrilmez.</p><p class="utility-hint" data-lang="en">Component encoding: spaces become %20. Decoding preserves + characters.</p></>}
+    {kind === 'base64' && <><p class="utility-hint" data-lang="tr">UTF-8 metin içindir; ikili dosyalar desteklenmez. Base64 şifreleme değildir.</p><p class="utility-hint" data-lang="en">UTF-8 text only; binary files are not supported. Base64 is not encryption.</p></>}
+    {kind === 'fix' && <><p class="utility-hint" data-lang="tr">SOH, |, ^A, &lt;SOH&gt; veya satır sonlarıyla ayrılmış tag=value alanlarını okur. Alan sırası ve tekrarlar korunur; yaygın etiketler gösterilir. Şema, repeating group, RawData, BodyLength veya CheckSum doğrulaması yapmaz.</p><p class="utility-hint" data-lang="en">Reads tag=value fields separated by SOH, |, ^A, &lt;SOH&gt; or newlines. Preserves order and repeated fields; labels common tags. Does not validate schemas, repeating groups, RawData, BodyLength or CheckSum.</p></>}
+    <div class:list={['editor-grid', {'output-only':kind==='uuid'}]}>
+      {kind !== 'uuid' && <div><label for="utility-input"><span data-lang="tr">Girdi</span><span data-lang="en">Input</span></label><textarea id="utility-input" spellcheck="false" autocapitalize="off" autocomplete="off" required></textarea></div>}
+      <div><label for="utility-output"><span data-lang="tr">Sonuç</span><span data-lang="en">Output</span></label><textarea id="utility-output" readonly spellcheck="false"></textarea></div>
+    </div>
+    <div class="tool-toolbar utility-actions"><button class="consent-button" type="submit" id="utility-run"><span data-lang="tr">Uygula</span><span data-lang="en">Run</span></button><button class="consent-button" type="button" id="utility-sample"><span data-lang="tr">Örnek</span><span data-lang="en">Example</span></button><button class="consent-button" type="button" id="utility-clear"><span data-lang="tr">Temizle</span><span data-lang="en">Clear</span></button><button class="consent-button" type="button" id="utility-copy"><span data-lang="tr">Sonucu kopyala</span><span data-lang="en">Copy output</span></button><button class="consent-button" type="button" id="utility-download"><span data-lang="tr">İndir</span><span data-lang="en">Download</span></button></div>
+  </form>
+  <p id="utility-status" class="tool-status" role="status" aria-live="polite"></p>
+  {kind==='fix' && <div class="fix-table-wrap" id="fix-table-wrap" hidden><table class="fix-table"><thead><tr><th>#</th><th>Tag</th><th><span data-lang="tr">Alan</span><span data-lang="en">Field</span></th><th><span data-lang="tr">Değer</span><span data-lang="en">Value</span></th><th><span data-lang="tr">Açıklama</span><span data-lang="en">Description</span></th></tr></thead><tbody id="fix-table-body"></tbody></table></div>}
+  <a class="privacy-link" href="/#tools"><span data-lang="tr">← Tüm araçlar</span><span data-lang="en">← All tools</span></a>
+</main>
+<script>
+  import '../scripts/utility-workbench.js';
+</script>

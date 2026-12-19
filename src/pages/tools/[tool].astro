@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import UtilityWorkbench from '../../components/UtilityWorkbench.astro';
+import { utilityTools } from '../../data/utility-tools.js';
+export function getStaticPaths() {
+  return utilityTools.map(tool => ({ params: { tool: tool.slug }, props: { tool } }));
+}
+const { tool } = Astro.props;
+---
+<BaseLayout title={`${tool.title} — Volkan Albayrak`} description={tool.description.en}>
+  <UtilityWorkbench tool={tool} />
+</BaseLayout>

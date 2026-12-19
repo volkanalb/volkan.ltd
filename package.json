@@ -12,7 +12,9 @@
   "dependencies": {
     "astro": "^5.0.0",
     "croner": "^11.2.0",
-    "cronstrue": "^3.71.0"
+    "cronstrue": "^3.71.0",
+    "sql-formatter": "^15.10.1",
+    "yaml": "^2.9.1"
   },
   "engines": {
     "node": ">=22.19.0"
