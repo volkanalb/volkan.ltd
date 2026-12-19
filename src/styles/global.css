@@ -798,3 +798,9 @@
       .tools-dropdown-panel { position: static; width: 100%; max-width: none; margin-top: .8rem; box-shadow: none; }
       .nav-links { align-items: stretch; max-height: calc(100dvh - 80px); overflow-y: auto; }
     }
+
+/* Source transparency */
+.footer-source { flex-basis: 100%; padding-top: 1rem; border-top: 1px solid var(--border); }
+.footer-source a { color: var(--gold); font-size: .82rem; text-decoration: none; }
+.footer-source a:hover { text-decoration: underline; }
+.footer-source p { margin-top: .4rem; max-width: 760px; font-size: .78rem; color: var(--text-dim); }
